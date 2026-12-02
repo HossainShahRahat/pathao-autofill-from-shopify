@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Shopify → Pathao Autofill",
+  "version": "1.0.0",
+  "description": "Reads the shipping info of a Shopify order and auto-fills the Pathao Courier 'Create New Delivery' form.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://admin.shopify.com/*", "https://*.myshopify.com/admin/*"],
+      "js": ["shopify.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.pathao.com/*"],
+      "js": ["pathao.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
